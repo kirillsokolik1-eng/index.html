@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSoft Archive — проверенный софт без вирусов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0e1217;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #eef2ff;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+        h1 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        .sub {
+            color: #8a9bb5;
+            font-size: 18px;
+        }
+        /* фильтр */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            background: #1e2a3a;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: #0072ff;
+            box-shadow: 0 0 12px #0072ff;
+        }
+        /* сетка софта */
+        .soft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background: #151e27;
+            border-radius: 28px;
+            padding: 22px;
+            transition: 0.2s;
+            border: 1px solid #2a3a4a;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #0072ff;
+            box-shadow: 0 10px 25px rgba(0,114,255,0.2);
+        }
+        .card h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge {
+            background: #2a3a4a;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: normal;
+        }
+        .badge.free { background: #1f5f2e; }
+        .badge.portable { background: #9b6a00; }
+        .desc {
+            color: #b9c7d9;
+            font-size: 14px;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+        .links {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #0072ff;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.1s;
+            display: inline-block;
+        }
+        .btn.official { background: #2c3e50; }
+        .btn.official:hover { background: #1f2f3f; }
+        .btn:hover { background: #005fdf; }
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #5c6f87;
+            border-top: 1px solid #1e2a3a;
+            margin-top: 20px;
+        }
+        @media (max-width: 650px) {
+            .soft-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🧩 SafeSoft Archive</h1>
+        <div class="sub">Софт без вирусов — только проверенные ссылки (официальные сайты + GitHub + портаблы)</div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="browser">Браузеры</button>
+        <button class="filter-btn" data-filter="security">Безопасность</button>
+        <button class="filter-btn" data-filter="utility">Утилиты</button>
+        <button class="filter-btn" data-filter="media">Медиа</button>
+        <button class="filter-btn" data-filter="dev">Разработка</button>
+    </div>
+
+    <div class="soft-grid" id="softGrid"></div>
+    <footer>
+        ⚡ Все ссылки ведут на официальные сайты, GitHub или проверенные порталы. <br>
+        Перед запуском любых файлов проверяйте их через VirusTotal (это ваша личная безопасность).
+    </footer>
+</div>
+
+<script>
+    const software = [
+        // Браузеры
+        { name: "Firefox", category: "browser", desc: "Быстрый, приватный, с открытым кодом. Лучший выбор для конфиденциальности.", official: "https://www.mozilla.org/firefox/new/", portable: "https://portableapps.com/apps/internet/firefox_portable", icon: "🔥" },
+        { name: "Brave", category: "browser", desc: "Встроенный AdBlock, защита от трекеров, поддержка Tor в режиме инкогнито.", official: "https://brave.com/download/", portable: "https://portableapps.com/apps/internet/brave-portable", icon: "🦁" },
+        { name: "Thorium", category: "browser", desc: "Форк Chromium с оптимизацией для старых ПК и улучшенной приватностью.", official: "https://thorium.rocks/", portable: "", icon: "⚡" },
+        // Безопасность
+        { name: "Kaspersky Free", category: "security", desc: "Бесплатный антивирус с базовой защитой (резидентный монитор + веб-защита).", official: "https://www.kaspersky.ru/free-antivirus", portable: "", icon: "🛡️" },
+        { name: "Malwarebytes", category: "security", desc: "Лучший сканер для удаления майнеров, адалвара и сложных троянов.", official: "https://www.malwarebytes.com/mwb-download", portable: "", icon: "🔒" },
+        { name: "O&O ShutUp10++", category: "security", desc: "Полный контроль за телеметрией Windows 10/11. Отключает слежку Microsoft.", official: "https://www.oo-software.com/en/shutup10", portable: "https://www.oo-software.com/en/shutup10", icon: "⚙️" },
+        // Утилиты
+        { name: "7-Zip", category: "utility", desc: "Архиватор с открытым кодом. Поддерживает .7z, .rar, .zip и другие форматы.", official: "https://www.7-zip.org/download.html", portable: "https://portableapps.com/apps/utilities/7-zip_portable", icon: "📦" },
+        { name: "Rufus", category: "utility", desc: "Создание загрузочных USB-флешек (Windows, Linux). Очень быстрый.", official: "https://rufus.ie/ru/", portable: "https://rufus.ie/downloads/", icon: "💿" },
+        { name: "Everything", category: "utility", desc: "Мгновенный поиск файлов по всей системе. Работает быстрее встроенного поиска Windows.", official: "https://www.voidtools.com/ru-ru/", portable: "https://www.voidtools.com/downloads/", icon: "🔍" },
+        { name: "CrystalDiskInfo", category: "utility", desc: "Проверка здоровья жёстких дисков и SSD (S.M.A.R.T.).", official: "https://crystalmark.info/en/software/crystaldiskinfo/", portable: "https://portableapps.com/apps/utilities/crystaldiskinfo_portable", icon: "💽" },
+        // Медиа
+        { name: "VLC", category: "media", desc: "Воспроизведение любых видео/аудио файлов без кодеков. Медиаплеер №1.", official: "https://www.videolan.org/vlc/", portable: "https://portableapps.com/apps/music_video/vlc_portable", icon: "🎬" },
+        { name: "Audacity", category: "media", desc: "Мощный редактор аудио (запись, сведение, удаление шума).", official: "https://www.audacityteam.org/download/", portable: "https://portableapps.com/apps/music_video/audacity_portable", icon: "🎙️" },
+        { name: "GIMP", category: "media", desc: "Бесплатный аналог Photoshop. Слои, фильтры, кисти.", official: "https://www.gimp.org/downloads/", portable: "https://portableapps.com/apps/graphics_pictures/gimp_portable", icon: "🎨" },
+        // Разработка
+        { name: "VS Codium", category: "dev", desc: "VS Code без телеметрии и с открытым кодом. Расширения работают.", official: "https://vscodium.com/", portable: "", icon: "📝" },
+        { name: "GitHub Desktop", category: "dev", desc: "Графический клиент для Git. Удобно для работы с репозиториями.", official: "https://desktop.github.com/", portable: "", icon: "🐙" },
+        { name: "LMMS", category: "dev", desc: "Бесплатная DAW для создания музыки (альтернатива FL Studio).", official: "https://lmms.io/download", portable: "", icon: "🎹" }
+    ];
+
+    function renderGrid(filter = "all") {
+        const grid = document.getElementById("softGrid");
+        const filtered = filter === "all" ? software : software.filter(s => s.category === filter);
+        grid.innerHTML = filtered.map(app => `
+            <div class="card">
+                <h3>${app.icon || "📎"} ${app.name}</h3>
+                <div class="desc">${app.desc}</div>
+                <div class="links">
+                    <a href="${app.official}" target="_blank" rel="noopener noreferrer" class="btn official">🌐 Официальный сайт</a>
+                    ${app.portable ? `<a href="${app.portable}" target="_blank" rel="noopener noreferrer" class="btn">📦 Портативная версия</a>` : ""}
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // фильтр по клику
+    const btns = document.querySelectorAll(".filter-btn");
+    btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            btns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.getAttribute("data-filter");
+            renderGrid(filter);
+        });
+    });
+
+    // начальная загрузка
+    renderGrid("all");
+</script>
+</body>
+</html>
